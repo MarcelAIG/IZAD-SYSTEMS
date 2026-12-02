@@ -76,9 +76,8 @@ export function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2 + index * 0.06, ease: "easeOut" }}
-                className={`border-l-[3px] border-brand-500 pl-4 sm:pl-5 py-0.5 text-left ${
-                  index >= 2 ? 'hidden lg:block' : ''
-                }`}
+                className={`border-l-[3px] border-brand-500 pl-4 sm:pl-5 py-0.5 text-left ${index >= 2 ? 'hidden lg:block' : ''
+                  }`}
               >
                 <div className="text-2xl sm:text-3xl md:text-[2.15rem] font-extrabold text-[#111827] tracking-tight leading-none font-display mb-2">
                   {metric.value}
