@@ -82,7 +82,7 @@ export function PricingPage() {
   ];
 
   return (
-    <div className="pt-24 pb-12 min-h-screen flex flex-col bg-white">
+    <div className="pt-8 md:pt-12 pb-12 min-h-screen flex flex-col bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 mb-8 relative z-10 w-full">
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-6 leading-tight">
           Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600">Pricing</span>

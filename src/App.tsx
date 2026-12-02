@@ -34,12 +34,10 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-brand-500/20 selection:text-brand-900 flex flex-col relative overflow-x-hidden">
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-brand-500/20 selection:text-brand-900 flex flex-col relative overflow-x-clip">
       <ScrollToTop />
 
-      <div className="relative z-50">
-        <Navbar />
-      </div>
+      <Navbar />
       
       <main className="relative z-10 flex-grow bg-white">
         <Routes>

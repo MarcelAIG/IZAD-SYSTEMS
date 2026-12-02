@@ -15,7 +15,7 @@ export function Work() {
   ];
 
   return (
-    <div className="pt-24 pb-12 min-h-screen flex flex-col bg-white">
+    <div className="pt-8 md:pt-12 pb-12 min-h-screen flex flex-col bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 mb-16 relative z-10">
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}

@@ -1,6 +1,6 @@
 export function TermsPage() {
   return (
-    <div className="pt-32 pb-24 min-h-screen flex flex-col bg-white">
+    <div className="pt-14 md:pt-20 pb-24 min-h-screen flex flex-col bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow">
         
         <div className="mb-12">

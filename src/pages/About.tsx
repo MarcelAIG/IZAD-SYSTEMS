@@ -2,7 +2,7 @@ import { Globe, Mic, Star } from 'lucide-react';
 
 export function AboutPage() {
   return (
-    <div className="pt-40 pb-12 min-h-screen flex flex-col bg-white">
+    <div className="pt-16 md:pt-20 pb-12 min-h-screen flex flex-col bg-white">
       <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow">
         
         {/* Intro Section: Text Led */}

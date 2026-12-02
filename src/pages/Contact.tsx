@@ -3,7 +3,7 @@ import { CTA } from '../components/CTA';
 
 export function ContactPage() {
   return (
-    <div className="pt-32 pb-0 min-h-screen flex flex-col bg-white">
+    <div className="pt-14 md:pt-20 pb-0 min-h-screen flex flex-col bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-0 relative z-20">
         <h1 className="text-center text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-16 sm:mb-24 leading-tight">
           Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600">Touch</span>
