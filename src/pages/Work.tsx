@@ -3,15 +3,15 @@ import { CTA } from '../components/CTA';
 
 export function Work() {
   const images = [
-    '/our-work/work-img-1.png',
-    '/our-work/work-img-2.png',
-    '/our-work/work-img-3.png',
-    '/our-work/work-img-4.png',
-    '/our-work/work-img-5.png',
-    '/our-work/work-img-6.png',
-    '/our-work/work-img-7.png',
-    '/our-work/work-img-8.png',
-    '/our-work/work-img-9.png'
+    '/our-work/work-light-1.png',
+    '/our-work/work-light-2.png',
+    '/our-work/work-light-3.png',
+    '/our-work/work-light-4.png',
+    '/our-work/work-light-5.png',
+    '/our-work/work-light-6.png',
+    '/our-work/work-light-7.png',
+    '/our-work/work-light-8.png',
+    '/our-work/work-light-9.png'
   ];
 
   return (
@@ -42,12 +42,12 @@ export function Work() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="overflow-hidden rounded-2xl shadow-lg border border-slate-200"
+              className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_40px_rgba(15,23,42,0.10)] border border-slate-200/90 transition-shadow duration-300"
             >
               <img 
                 src={img} 
                 alt={`Our Work ${index + 1}`} 
-                className="w-full h-auto hover:scale-[1.01] transition-transform duration-300"
+                className="w-full h-auto block hover:scale-[1.015] transition-transform duration-300"
                 loading="lazy"
               />
             </motion.div>
