@@ -6,10 +6,11 @@
   --color-brand-500: #0EA5E9; /* Sky Blue */
   --color-brand-600: #0284C7; /* Deeper Blue */
   --color-brand-900: #082F49;
-  --color-bg-light: #050505;
-  --color-bg-card: rgba(255, 255, 255, 0.03);
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --color-bg-light: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
   
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-reverse: marquee-reverse 40s linear infinite;
@@ -27,8 +28,10 @@
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-bg-light);
-  color: #FAFAFA;
+  background-color: #FFFFFF;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6, .font-display {
@@ -38,7 +41,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 .glass-card {
   background: var(--color-bg-card);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .text-gradient {

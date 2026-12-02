@@ -1,29 +1,24 @@
 export function HomeCTA() {
   return (
-    <section className="py-32 relative overflow-hidden">
-      {/* Background with multiple gradients for a premium feel */}
-      <div className="absolute inset-0 bg-black/50 z-0"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(14,165,233,0.15),_transparent_60%)] pointer-events-none z-0"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(14,165,233,0.1),_transparent_40%)] pointer-events-none z-0"></div>
-
+    <section className="py-32 relative overflow-hidden bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div
-          className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-2xl p-8 md:p-12 lg:p-16 lg:px-24 shadow-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-500"
+          className="bg-white border border-slate-200 rounded-2xl p-8 md:p-12 lg:py-16 lg:px-14 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] relative overflow-hidden group hover:border-brand-500/40 transition-all duration-500"
         >
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-brand-500/20 blur-[80px] rounded-full pointer-events-none transition-all duration-700 group-hover:bg-brand-500/30"></div>
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-brand-500/10 blur-[80px] rounded-full pointer-events-none transition-all duration-700 group-hover:bg-brand-500/20"></div>
 
-          <h2 className="text-4xl md:text-5xl lg:text-5xl font-extrabold text-white font-display mb-8 tracking-tight leading-tight">
-            Your Next Customer Might Already Be <br className="hidden lg:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-600">Looking for You.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-5xl font-extrabold text-slate-900 font-display mb-8 tracking-tight leading-[1.18] relative z-10">
+            <span className="block md:whitespace-nowrap">Your Next Customer Might Already Be</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600 mt-1">Looking for You</span>
           </h2>
 
-          <p className="text-xl md:text-2xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-2xl mx-auto leading-relaxed relative z-10">
             Make it easier for them to find your website, get an instant answer when they call, and trust your 5-star reputation.
           </p>
 
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center relative z-10">
             <a href="https://cal.com/marcel-izadpanah-fa6ual/demo-call" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-gradient-to-r from-brand-500 to-brand-600 hover:from-black hover:to-black text-white hover:text-brand-500 px-10 py-5 rounded-md text-xl font-extrabold transition-all duration-300 shadow-[0_0_40px_rgba(14,165,233,0.4)] border border-transparent hover:border-brand-500 group/btn mb-6"
+              className="inline-flex items-center justify-center bg-brand-500 text-white border-2 border-brand-500 hover:bg-white hover:text-brand-600 hover:border-brand-500 px-12 py-4 rounded-full text-base sm:text-lg font-bold uppercase tracking-[0.06em] transition-colors duration-150 mb-6"
             >
               Book a Quick Demo
             </a>

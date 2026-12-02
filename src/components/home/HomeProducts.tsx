@@ -18,18 +18,6 @@ const products = [
     buttonLink: "/products/website"
   },
   {
-    category: "AI Voice Agent",
-    title: "Never Miss Another Call — 24/7.",
-    description: "An intelligent AI voice receptionist that answers every incoming call naturally, qualifies leads, and books appointments straight onto your calendar.",
-    features: [
-      "24/7 automated call handling",
-      "Natural, human-like voice conversation",
-      "Instant lead qualification & booking",
-      "Seamless CRM & calendar integration"
-    ],
-    buttonLink: "/products/ai-voice"
-  },
-  {
     category: "Reputation & Reviews",
     title: "Turn Happy Customers Into Your Best Reputation",
     description: "Make it effortless for happy customers to leave 5-star Google reviews while catching private feedback before it goes public.",
@@ -40,23 +28,48 @@ const products = [
       "Showcase your strongest reviews"
     ],
     buttonLink: "/products/reviews"
+  },
+  {
+    category: "AI Voice Agent",
+    title: "Never Miss Another Call — 24/7.",
+    description: "An intelligent AI voice receptionist that answers every incoming call naturally, qualifies leads, and books appointments straight onto your calendar.",
+    features: [
+      "24/7 automated call handling",
+      "Natural, human-like voice conversation",
+      "Instant lead qualification & booking",
+      "Seamless CRM & calendar integration"
+    ],
+    buttonLink: "/products/ai-voice"
   }
 ];
 
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="w-full transform transition-all duration-500 hover:-translate-y-2 flex justify-center">
-      <div className="w-[300px] h-[550px] bg-black rounded-[3rem] p-3 shadow-[0_30px_60px_rgba(0,0,0,0.6)] border-[4px] border-[#333] relative overflow-hidden">
-        <div 
-          className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden flex flex-col font-sans relative isolate"
-          style={{ maskImage: 'radial-gradient(white, black)', WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
-        >
-          {/* iOS Dynamic Island */}
-          <div className="absolute top-5 inset-x-0 h-6 flex justify-center z-50 pointer-events-none">
-            <div className="w-24 h-7 bg-black rounded-full"></div>
-          </div>
+      <div className="relative w-[300px] h-[580px]">
+        {/* Side hardware buttons matching ProductPhoneFrame */}
+        <div className="absolute -left-[3px] top-[90px] w-[3px] h-[24px] bg-gradient-to-b from-slate-300 via-slate-500 to-slate-400 rounded-l-sm" />
+        <div className="absolute -left-[3px] top-[132px] w-[3px] h-[44px] bg-gradient-to-b from-slate-300 via-slate-500 to-slate-400 rounded-l-sm" />
+        <div className="absolute -left-[3px] top-[188px] w-[3px] h-[44px] bg-gradient-to-b from-slate-300 via-slate-500 to-slate-400 rounded-l-sm" />
+        <div className="absolute -right-[3px] top-[150px] w-[3px] h-[62px] bg-gradient-to-b from-slate-300 via-slate-500 to-slate-400 rounded-r-sm" />
 
-          {children}
+        {/* Metallic silver stainless-steel outer rim */}
+        <div className="w-full h-full rounded-[3.1rem] p-[3.5px] bg-gradient-to-b from-[#d8dde4] via-[#f1f5f9] to-[#94a3b8] shadow-[0_25px_50px_-12px_rgba(15,23,42,0.28)] ring-1 ring-slate-400/70">
+          {/* Inner gloss black bezel */}
+          <div className="w-full h-full bg-[#0b0d11] rounded-[2.9rem] p-[10px] relative overflow-hidden">
+            <div 
+              className="w-full h-full bg-white rounded-[2.35rem] overflow-hidden flex flex-col font-sans relative isolate"
+              style={{ maskImage: 'radial-gradient(white, black)', WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+            >
+              {/* Classic top iPhone notch */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[124px] h-[25px] bg-[#0b0d11] rounded-b-[16px] z-50 pointer-events-none flex items-center justify-center gap-3">
+                <div className="w-10 h-[3.5px] rounded-full bg-slate-700/80" />
+                <div className="w-[7px] h-[7px] rounded-full bg-slate-700/90" />
+              </div>
+
+              {children}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -470,11 +483,11 @@ function renderVisual(category: string) {
 
 export function HomeProducts() {
   return (
-    <section className="py-24 relative z-10 bg-black/20">
+    <section className="py-24 relative z-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-24">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white font-display mb-6 tracking-tight max-w-4xl mx-auto">
-            Everything Your Business Needs to <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-600">Capture More Customers</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 font-display mb-6 tracking-tight max-w-4xl mx-auto">
+            Everything Your Business Needs to <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600">Capture More Customers</span>
           </h2>
         </div>
 
@@ -486,13 +499,13 @@ export function HomeProducts() {
                 
                 {/* Content Side */}
                 <div className="w-full lg:w-1/2 flex flex-col items-start justify-center">
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white font-display mb-3 leading-tight">
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 font-display mb-3 leading-tight">
                     {product.category}
                   </h3>
-                  <h4 className="text-xl md:text-2xl font-bold text-brand-400 mb-6 tracking-wide">
+                  <h4 className="text-xl md:text-2xl font-bold text-brand-600 mb-6 tracking-wide">
                     {product.title}
                   </h4>
-                  <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed max-w-lg">
+                  <p className="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed max-w-lg">
                     {product.description}
                   </p>
                   
@@ -500,22 +513,24 @@ export function HomeProducts() {
                     {product.features.map((feature, i) => (
                       <li key={i} className="flex items-start">
                         <BrandCheck className="w-6 h-6 mr-3 shrink-0 mt-0.5" />
-                        <span className="text-slate-300 text-lg">{feature}</span>
+                        <span className="text-slate-700 font-medium text-lg">{feature}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <Link 
-                    to={product.buttonLink} 
-                    className="inline-flex items-center justify-center bg-gradient-to-r from-brand-500 to-brand-600 hover:from-black hover:to-black text-white px-10 py-4 rounded-md text-lg font-extrabold transition-all duration-300 shadow-[0_0_30px_rgba(14,165,233,0.3)] border border-transparent hover:border-brand-500 group/btn"
-                  >
-                    See How It Works
-                  </Link>
+                  <div className="w-full flex justify-center lg:justify-start">
+                    <Link 
+                      to={product.buttonLink} 
+                      className="inline-flex items-center justify-center bg-brand-500 text-white border-2 border-brand-500 hover:bg-white hover:text-brand-600 hover:border-brand-500 px-10 py-4 rounded-full text-base font-bold uppercase tracking-[0.04em] transition-colors duration-150"
+                    >
+                      See How It Works
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Visual Side */}
                 <div className="w-full lg:w-1/2 relative flex justify-center items-center">
-                  <div className="absolute inset-0 bg-brand-500/10 blur-[100px] rounded-full opacity-50 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-brand-500/10 blur-[100px] rounded-full opacity-60 pointer-events-none"></div>
                   {renderVisual(product.category)}
                 </div>
 

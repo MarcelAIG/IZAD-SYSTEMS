@@ -2,67 +2,135 @@ import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[#050505] relative z-10 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Three Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 mb-12">
-          
-          {/* Column 1 - Brand & Contact */}
-          <div className="lg:col-span-5">
-            <Link to="/" className="inline-block mb-6">
-              <img src="/new-logo.png" alt="Izad Systems Logo" className="w-[180px] h-auto object-contain" />
-            </Link>
-            <p className="text-slate-400 text-base leading-relaxed font-medium mb-6 max-w-sm">
-              Websites, AI voice agents, and reputation systems for local service businesses.
-            </p>
-            
-            <div className="space-y-3">
-              <a href="tel:+33767478245" className="flex items-center gap-2 text-slate-300 font-medium hover:text-brand-500 transition-colors text-sm">
-                <span>+33 7 67 47 82 45</span>
-              </a>
-              <a href="mailto:izadsystems@gmail.com" className="flex items-center gap-2 text-slate-300 font-medium hover:text-brand-500 transition-colors text-sm">
-                <span>izadsystems@gmail.com</span>
-              </a>
-            </div>
-          </div>
+    <footer className="bg-brand-500 text-white relative z-10 pt-16 pb-14">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
 
-          {/* Spacer for Desktop */}
-          <div className="hidden lg:block lg:col-span-1"></div>
+        {/* Top Row: Actual IZAD SYSTEMS Brand Logo */}
+        <div className="mb-10">
+          <Link to="/" className="inline-block">
+            <img
+              src="/logo-footer.png"
+              alt="Izad Systems Logo"
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+          </Link>
+        </div>
 
-          {/* Column 2 - Services */}
-          <div className="lg:col-span-3">
-            <h4 className="text-white font-bold mb-5 font-display tracking-wide text-lg">Services</h4>
-            <ul className="space-y-3">
-              <li><Link to="/products/website" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">Functional Website</Link></li>
-              <li><Link to="/products/ai-voice" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">AI Voice Agent</Link></li>
-              <li><Link to="/products/reviews" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">Reputation System</Link></li>
+        {/* 4 Equal Link Columns (Acquisition.com Structure) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12 mb-16">
+          {/* Column 1 - Services */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
+              Services
+            </h4>
+            <ul className="space-y-3.5">
+              <li>
+                <Link to="/products/website" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Functional Website
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/reviews" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Reputation System
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/ai-voice" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  AI Voice Agent
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Column 3 - Company */}
-          <div className="lg:col-span-3">
-            <h4 className="text-white font-bold mb-5 font-display tracking-wide text-lg">Company</h4>
-            <ul className="space-y-3">
-              <li><Link to="/work" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">Our Work</Link></li>
-              <li><Link to="/about" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">About</Link></li>
-              <li><Link to="/pricing" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">Pricing</Link></li>
-              <li><Link to="/contact" className="text-slate-400 text-sm font-medium hover:text-brand-500 transition-colors duration-200 block">Contact</Link></li>
+          {/* Column 2 - Company */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
+              Company
+            </h4>
+            <ul className="space-y-3.5">
+              <li>
+                <Link to="/about" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/work" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Our Work
+                </Link>
+              </li>
+              <li>
+                <Link to="/pricing" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
-          
-        </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-slate-500 text-xs font-medium text-center md:text-left order-2 md:order-1">
-            &copy; 2026 IZAD SYSTEMS. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 order-1 md:order-2">
-            <Link to="/privacy" className="text-slate-500 text-xs font-medium hover:text-brand-500 transition-colors duration-200">Privacy Policy</Link>
-            <Link to="/terms" className="text-slate-500 text-xs font-medium hover:text-brand-500 transition-colors duration-200">Terms of Service</Link>
+          {/* Column 3 - Get Started */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
+              Get Started
+            </h4>
+            <ul className="space-y-3.5">
+              <li>
+                <a
+                  href="https://cal.com/marcel-izadpanah-fa6ual/demo-call"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4"
+                >
+                  Book A Call
+                </a>
+              </li>
+              <li>
+                <Link to="/pricing" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  View Plans
+                </Link>
+              </li>
+              <li>
+                <Link to="/work" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Client Showcases
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4 - Direct Contact */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
+              Contact
+            </h4>
+            <ul className="space-y-3.5">
+              <li>
+                <a href="tel:+33767478245" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  +33 7 67 47 82 45
+                </a>
+              </li>
+              <li>
+                <a href="mailto:izadsystems@gmail.com" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4 break-all">
+                  izadsystems@gmail.com
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
+
+        {/* Centered Legal Links Row */}
+        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mb-5 text-sm font-bold text-white">
+          <Link to="/privacy" className="hover:underline underline-offset-4">Privacy Policy</Link>
+          <Link to="/terms" className="hover:underline underline-offset-4">Terms of Service</Link>
+          <Link to="/contact" className="hover:underline underline-offset-4">Contact Us</Link>
+        </div>
+
+        {/* Centered Disclaimer & Copyright Block */}
+        <p className="max-w-4xl mx-auto text-center text-xs sm:text-sm leading-relaxed text-white/90 font-normal">
+          Results will vary depending on your industry, local market, offer, and implementation. IZAD SYSTEMS provides website design, AI voice agent setup, and 5-star reputation systems tailored for local service businesses. Any services, deliverables, pricing, and timelines are governed by separate written agreements prior to project start. All content, designs, and assets on this site are the property of IZAD SYSTEMS. Copyright &copy; 2026 IZAD SYSTEMS. All Rights Reserved.
+        </p>
 
       </div>
     </footer>

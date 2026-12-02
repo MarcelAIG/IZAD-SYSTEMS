@@ -34,20 +34,14 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[var(--color-bg-light)] text-black selection:bg-brand-500/30 selection:text-brand-900 flex flex-col relative overflow-x-hidden">
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-brand-500/20 selection:text-brand-900 flex flex-col relative overflow-x-hidden">
       <ScrollToTop />
-      
-      {/* Deep, dark background with subtle atmospheric blue on left */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.08),_transparent_50%)]"></div>
-      
-      {/* Soft, luxury sky light from the right edge */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-[radial-gradient(ellipse_at_right_center,_rgba(14,165,233,0.12),_transparent_60%)]"></div>
 
       <div className="relative z-50">
         <Navbar />
       </div>
       
-      <main className="relative z-10 flex-grow">
+      <main className="relative z-10 flex-grow bg-white">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products/website" element={<WebsiteProductPage />} />
