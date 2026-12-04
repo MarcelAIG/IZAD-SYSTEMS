@@ -16,8 +16,8 @@ export function Footer() {
           </Link>
         </div>
 
-        {/* 4 Equal Link Columns (Acquisition.com Structure) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12 mb-16">
+        {/* 5 Equal Link Columns (Preserves Footer Design with Dedicated Legal Section) */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 lg:gap-8 mb-16">
           {/* Column 1 - Services */}
           <div>
             <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
@@ -118,12 +118,31 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Column 5 - Legal */}
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-[0.06em] text-xs mb-5 font-display">
+              Legal
+            </h4>
+            <ul className="space-y-3.5">
+              <li>
+                <Link to="/privacy-policy" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms-and-conditions" className="text-white/90 hover:text-white text-sm font-normal hover:underline underline-offset-4">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Centered Legal Links Row */}
         <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mb-5 text-sm font-bold text-white">
-          <Link to="/privacy" className="hover:underline underline-offset-4">Privacy Policy</Link>
-          <Link to="/terms" className="hover:underline underline-offset-4">Terms of Service</Link>
+          <Link to="/privacy-policy" className="hover:underline underline-offset-4">Privacy Policy</Link>
+          <Link to="/terms-and-conditions" className="hover:underline underline-offset-4">Terms &amp; Conditions</Link>
           <Link to="/contact" className="hover:underline underline-offset-4">Contact Us</Link>
         </div>
 

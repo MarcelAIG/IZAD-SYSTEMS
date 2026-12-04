@@ -1,11 +1,18 @@
 import { Mail, Phone } from 'lucide-react';
 import { CTA } from '../components/CTA';
+import { ContactForm } from '../components/ContactForm';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function ContactPage() {
+  useDocumentMeta(
+    'Contact | IZAD SYSTEMS',
+    'Get in touch with IZAD SYSTEMS for website development, Google review automation, missed-call text-back, and AI voice systems.'
+  );
+
   return (
     <div className="pt-14 md:pt-20 pb-0 min-h-screen flex flex-col bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-0 relative z-20">
-        <h1 className="text-center text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-16 sm:mb-24 leading-tight">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-0 relative z-20 w-full">
+        <h1 className="text-center text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-10 sm:mb-14 leading-tight">
           Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600">Touch</span>
         </h1>
         
@@ -26,9 +33,12 @@ export function ContactPage() {
             </a>
           </div>
         </div>
+
+        {/* A2P 10DLC Compliant Contact Form with Separate Optional SMS Consent Checkboxes */}
+        <ContactForm />
       </div>
       
-      <div className="-mt-16">
+      <div className="mt-4">
         <CTA />
       </div>
     </div>
