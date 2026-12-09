@@ -1,20 +1,32 @@
-import { Phone, FileText, Smartphone, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Phone,
+  FileText,
+  Smartphone,
+  MessageCircle,
+  Search,
+  CalendarCheck,
+  Star,
+  Globe,
+  Clock,
+  Sparkles,
+} from 'lucide-react';
 import { CTA } from '../components/CTA';
 import { Process } from '../components/Process';
+import { FAQSection } from '../components/FAQSection';
 import { ProductPhoneFrame } from '../components/ProductPhoneFrame';
 import { ScaledShowcase } from '../components/ScaledShowcase';
+import { PORTFOLIO_PROJECTS } from '../data/siteContent';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 function WebsiteShowcaseGraphic() {
   return (
     <ScaledShowcase designWidth={740} designHeight={445}>
       <div className="w-[740px] flex flex-col items-center justify-center py-3 px-4 select-none">
-        {/* Horizontal Desktop Layout Preserved Across All Screen Sizes */}
         <div className="w-full flex flex-row items-end justify-center gap-7">
-
-          {/* Left: Unified Metallic Silver iPhone (Exact Same 184x374 Model) */}
+          {/* Left: Metallic Silver iPhone */}
           <div className="flex flex-col items-center relative shrink-0">
             <ProductPhoneFrame statusBarTheme="light" statusBarBg="bg-white">
-              {/* Mobile Site Navbar */}
               <div className="bg-white px-3 py-2 flex items-center justify-between border-b border-slate-100 shrink-0">
                 <div className="font-black text-[12px] tracking-tight text-slate-900">
                   <span className="text-brand-500">LOGO</span>
@@ -26,7 +38,6 @@ function WebsiteShowcaseGraphic() {
                 </div>
               </div>
 
-              {/* Mobile Site Hero */}
               <div className="flex-1 bg-gradient-to-b from-[#0b192c] via-[#0d223c] to-[#081322] text-white px-3 py-3.5 flex flex-col justify-between">
                 <div>
                   <div className="text-[6.5px] font-bold uppercase tracking-wider text-brand-400 mb-1.5">
@@ -53,7 +64,7 @@ function WebsiteShowcaseGraphic() {
                     REQUEST SERVICE
                   </div>
                   <div className="text-[6px] font-bold uppercase tracking-wider text-brand-400 text-center pt-1 leading-tight">
-                    Fast Local Response • Licensed &amp; Insured
+                    Fast Local Response, Licensed &amp; Insured
                     <br />
                     Upfront Pricing
                   </div>
@@ -61,7 +72,6 @@ function WebsiteShowcaseGraphic() {
               </div>
             </ProductPhoneFrame>
 
-            {/* Curved Sky-Blue Arrow pointing UP into Mobile Phone */}
             <div className="flex justify-center -mt-3 -mb-1 relative z-20 pointer-events-none">
               <svg className="w-8 h-9 text-brand-500 drop-shadow-xs" viewBox="0 0 32 36" fill="none">
                 <path d="M18 34C14 24 14 14 16 4" stroke="white" strokeWidth="5.5" strokeLinecap="round" />
@@ -71,7 +81,6 @@ function WebsiteShowcaseGraphic() {
               </svg>
             </div>
 
-            {/* Bottom-Left Callout Pill */}
             <div className="inline-flex items-center gap-2 bg-white border-2 border-brand-500 rounded-xl px-3 py-1.5 shadow-sm relative z-10">
               <div className="w-6 h-6 rounded-md bg-brand-500 text-white flex items-center justify-center shrink-0">
                 <Smartphone className="w-3.5 h-3.5" />
@@ -82,10 +91,8 @@ function WebsiteShowcaseGraphic() {
             </div>
           </div>
 
-          {/* Right: Matching Silver MacBook Pro + Arrowed Callouts */}
+          {/* Right: Desktop Conversion Mockup */}
           <div className="w-[490px] shrink-0 flex flex-col items-center relative">
-
-            {/* Top-Right Callout Pill + Arrow pointing directly down to (650) 487-1907 */}
             <div className="w-full flex justify-end mb-2.5 relative z-20">
               <div className="relative inline-flex items-center gap-2.5 bg-white border-2 border-brand-500 rounded-xl px-3 py-1.5 shadow-sm mr-2">
                 <div className="w-6 h-6 rounded-md bg-brand-500 text-white flex items-center justify-center shrink-0">
@@ -108,16 +115,12 @@ function WebsiteShowcaseGraphic() {
               </div>
             </div>
 
-            {/* Laptop Lid */}
             <div className="w-full rounded-t-[1rem] p-[2.5px] bg-gradient-to-b from-[#d8dde4] via-[#f1f5f9] to-[#94a3b8] shadow-[0_18px_36px_-12px_rgba(15,23,42,0.25)] ring-1 ring-slate-400/60 relative z-10">
               <div className="w-full rounded-t-[0.85rem] bg-[#0b0d11] p-[7px] pb-[9px]">
                 <div className="w-1.5 h-1.5 rounded-full bg-slate-700 mx-auto mb-1.5" />
                 <div className="w-full rounded-[0.35rem] overflow-hidden bg-white">
-                  {/* Desktop Navbar */}
                   <div className="bg-white px-3 py-2 flex items-center justify-between border-b border-slate-100">
-                    <div className="font-black text-[11px] tracking-tight text-brand-500">
-                      LOGO
-                    </div>
+                    <div className="font-black text-[11px] tracking-tight text-brand-500">LOGO</div>
                     <div className="flex items-center gap-2.5 text-[7px] font-semibold text-slate-600">
                       <span className="text-slate-900 underline underline-offset-2">Home</span>
                       <span>Services</span>
@@ -134,9 +137,8 @@ function WebsiteShowcaseGraphic() {
                     </div>
                   </div>
 
-                  {/* Desktop Hero + Quote Form */}
                   <div className="bg-gradient-to-br from-[#0b192c] via-[#0e2440] to-[#081322] text-white p-4 grid grid-cols-12 gap-3 items-center relative">
-                    <div className="col-span-6 space-y-2">
+                    <div className="col-span-6 space-y-2 text-left">
                       <div className="text-[6px] font-bold uppercase tracking-wider text-brand-400">
                         Fast Local Service Provider
                       </div>
@@ -160,7 +162,7 @@ function WebsiteShowcaseGraphic() {
                       </div>
                     </div>
 
-                    <div className="col-span-6 bg-[#0d1c31]/95 border border-white/15 rounded-lg p-2.5 space-y-1.5 relative">
+                    <div className="col-span-6 bg-[#0d1c31]/95 border border-white/15 rounded-lg p-2.5 space-y-1.5 relative text-left">
                       <div className="text-[7.5px] font-extrabold uppercase tracking-wide text-white">
                         Request a Quote
                       </div>
@@ -187,12 +189,10 @@ function WebsiteShowcaseGraphic() {
               </div>
             </div>
 
-            {/* Metallic MacBook Base */}
             <div className="w-[106%] h-[11px] bg-gradient-to-b from-[#e2e8f0] via-[#cbd5e1] to-[#94a3b8] rounded-b-xl shadow-md flex justify-center relative z-10">
               <div className="w-16 h-[3.5px] bg-slate-400/70 rounded-b-md" />
             </div>
 
-            {/* Bottom-Right Callouts with Curved Arrows */}
             <div className="mt-4 w-full grid grid-cols-2 gap-3 relative z-20">
               <div className="relative flex flex-col items-stretch">
                 <svg
@@ -236,7 +236,6 @@ function WebsiteShowcaseGraphic() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -244,63 +243,196 @@ function WebsiteShowcaseGraphic() {
   );
 }
 
+const websiteOutcomes = [
+  {
+    icon: Sparkles,
+    title: 'Strong First Impression',
+    desc: 'Look like the clear local pro the second someone opens your site on phone or desktop.',
+  },
+  {
+    icon: Search,
+    title: 'Local SEO Foundation',
+    desc: 'Structured around your services and service areas so nearby customers find you first.',
+  },
+  {
+    icon: CalendarCheck,
+    title: 'Contact & Booking Built In',
+    desc: 'Click-to-call buttons, quote forms, and direct booking links make reaching out effortless.',
+  },
+  {
+    icon: Star,
+    title: 'Real Google Reviews',
+    desc: 'Showcase authentic customer reviews right on your site so visitors trust you immediately.',
+  },
+  {
+    icon: Globe,
+    title: 'Social & WhatsApp Ready',
+    desc: 'Connect WhatsApp, Instagram, Facebook, and your Google Business Profile seamlessly.',
+  },
+  {
+    icon: Clock,
+    title: 'Works for You 24/7',
+    desc: 'Capture quote requests and bookings day and night while you focus on running jobs.',
+  },
+];
+
 export function WebsiteProductPage() {
-  const stats = [
-    {
-      value: "75%",
-      label: "of customers judge a business by its website."
-    },
-    {
-      value: "78%",
-      label: "of small businesses say their website helps them grow."
-    },
-    {
-      value: "67%",
-      label: "of customers are more likely to trust a business with a smooth online experience."
-    }
-  ];
+  useDocumentMeta(
+    'Functional Website | IZAD SYSTEMS',
+    'Conversion-focused Functional Website built for local service businesses to generate more calls, quote requests, and booked jobs.'
+  );
 
   return (
-    <div className="pt-14 md:pt-20 pb-12 min-h-screen flex flex-col bg-white">
-      {/* Hero & Demo Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full mb-32 text-center">
-        <div className="flex flex-col items-center mb-16">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-6 leading-tight max-w-4xl mx-auto">
-            Functional Website
-          </h1>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 text-left">
-          {/* Left Column: Vertical Stats */}
-          <div className="flex flex-col gap-4 lg:col-span-1 h-full">
-            {stats.map((stat, i) => (
-              <div
-                key={i}
-                className="bg-white border border-slate-200 rounded-2xl p-5 lg:p-6 flex flex-col shadow-[0_8px_30px_rgba(15,23,42,0.06)] relative overflow-hidden group hover:border-brand-500/40 transition-colors flex-1 justify-center"
-              >
-                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-brand-500/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-brand-500/20 transition-colors"></div>
-                <div className="text-4xl lg:text-5xl font-extrabold text-slate-900 mb-2 font-display relative z-10">
-                  {stat.value}
-                </div>
-                <p className="text-slate-600 text-base leading-snug font-medium relative z-10">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+    <div className="min-h-screen flex flex-col bg-white">
+      {/* Hero Section — Clean Single Headline Matching Live Site */}
+      <section className="bg-[#F4F6F9] border-b border-slate-100 py-10 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display leading-tight">
+              Functional Website
+            </h1>
           </div>
 
-          {/* Right Column: Unified White Showcase (Horizontal on ALL screens) */}
-          <div className="lg:col-span-2 flex flex-col h-full">
-            <div className="w-full bg-white rounded-2xl overflow-hidden relative border border-slate-200 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex-1 flex items-center justify-center p-3 sm:p-4">
-              <WebsiteShowcaseGraphic />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 text-left items-stretch">
+            <div className="flex flex-col gap-4 lg:col-span-1">
+              {[
+                {
+                  title: 'Built to Bring In Calls',
+                  desc: 'Every section guides local visitors straight to calling you, requesting a quote, or booking online.',
+                },
+                {
+                  title: 'Sharp on Every Phone',
+                  desc: 'Designed mobile-first so customers searching on the go can reach you in one tap.',
+                },
+                {
+                  title: 'Two Simple Ways to Start',
+                  desc: 'Own your website outright for a one-time payment or launch with zero upfront development cost.',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-[0_8px_30px_rgba(15,23,42,0.05)] flex-1 flex flex-col justify-center"
+                >
+                  <h2 className="text-lg font-extrabold text-slate-900 font-display mb-1.5">
+                    {card.title}
+                  </h2>
+                  <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-2 flex flex-col">
+              <div className="w-full bg-white rounded-2xl overflow-hidden relative border border-slate-200 shadow-[0_8px_30px_rgba(15,23,42,0.06)] flex-1 flex items-center justify-center p-3 sm:p-5">
+                <WebsiteShowcaseGraphic />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Process Section */}
+      {/* Real Client Website Portfolio Showcase */}
+      <section className="py-18 sm:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600 mb-2.5">
+                Real Client Projects
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 font-display tracking-tight">
+                Websites Built for Real Businesses
+              </h2>
+            </div>
+            <Link
+              to="/work"
+              className="inline-flex items-center justify-center bg-white text-slate-900 border-2 border-slate-900 hover:bg-slate-900 hover:text-white px-7 py-3 rounded-full text-sm font-bold uppercase tracking-[0.05em] transition-colors duration-150 self-start md:self-auto"
+            >
+              View All Projects
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+            {PORTFOLIO_PROJECTS.slice(0, 6).map((project) => (
+              <div
+                key={project.title}
+                className="group h-full bg-white rounded-2xl border border-slate-200/90 hover:border-brand-500/40 overflow-hidden shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_38px_rgba(15,23,42,0.10)] transition-all duration-300 flex flex-col"
+              >
+                <div className="aspect-[16/10] w-full bg-white flex items-end justify-center overflow-hidden p-2 pb-0">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    className="w-full h-full object-contain object-bottom block group-hover:scale-[1.02] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="mt-auto px-5 py-4 border-t border-slate-100 bg-white text-left">
+                  <div className="text-base font-bold text-slate-900 truncate">{project.title}</div>
+                  <div className="text-xs font-medium text-slate-500 mt-0.5 truncate">{project.category}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Clean Business Outcomes Grid */}
+      <section className="py-18 sm:py-22 bg-[#F8FAFC] border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-brand-600 mb-2.5">
+              Built for Results
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 font-display tracking-tight leading-[1.1] mb-3">
+              <span className="block">Everything Your Website Needs</span>
+              <span className="block text-brand-600 mt-1">to Win Local Customers</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {websiteOutcomes.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-7 shadow-[0_6px_24px_rgba(15,23,42,0.04)] hover:border-brand-500/40 transition-colors text-left"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-sky-50 border border-brand-500/15 text-brand-600 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-extrabold text-slate-900 font-display mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-base text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              to="/pricing#website-pricing"
+              className="inline-flex items-center justify-center bg-brand-500 text-white border-2 border-brand-500 hover:bg-white hover:text-brand-600 hover:border-brand-500 px-9 py-3.5 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-[0.05em] transition-colors duration-150"
+            >
+              See Website Pricing
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Simple Development Process */}
       <Process />
 
+      {/* Website FAQs */}
+      <FAQSection
+        filter="website"
+        title="Functional Website FAQs"
+        subtitle="Clear answers about website options, domains, hosting, and ongoing management."
+      />
+
+      {/* Final CTA */}
       <CTA />
     </div>
   );

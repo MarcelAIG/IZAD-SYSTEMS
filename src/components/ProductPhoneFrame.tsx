@@ -7,8 +7,8 @@ interface ProductPhoneFrameProps {
 }
 
 /**
- * Unified metallic silver iPhone hardware frame modeled after the Functional Website phone.
- * Fixed identical model, bezel, side buttons, notch, and dimensions (184x374) across all 3 product pages.
+ * Unified metallic silver iPhone hardware frame used across product demonstrations.
+ * Fixed identical model, bezel, side buttons, notch, and dimensions (184x374).
  */
 export function ProductPhoneFrame({
   children,

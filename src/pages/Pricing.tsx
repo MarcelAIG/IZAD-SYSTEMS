@@ -1,220 +1,42 @@
-import React, { useState, useEffect, Fragment } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { BrandCheck } from '../components/BrandCheck';
+import { ReputationPricingSection, WebsitePricingSection } from '../components/PricingSections';
+import { FAQSection } from '../components/FAQSection';
 import { CTA } from '../components/CTA';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function PricingPage() {
-  const [isAnnual, setIsAnnual] = useState(false);
-  const [annualPhase, setAnnualPhase] = useState(0);
-
-  useEffect(() => {
-    if (isAnnual) {
-      setAnnualPhase(0);
-      const t1 = setTimeout(() => {
-        setAnnualPhase(1);
-        const t2 = setTimeout(() => {
-          setAnnualPhase(2);
-        }, 100);
-        return () => clearTimeout(t2);
-      }, 1000);
-      return () => clearTimeout(t1);
-    } else {
-      setAnnualPhase(0);
-    }
-  }, [isAnnual]);
-
-  const tiers = [
-    {
-      name: "Reputation System",
-      monthlyPrice: "€97",
-      priceSuffix: "/mo",
-      annualPrice: "€873",
-      annualOriginal: "€1,164",
-      annualDiscounted: "€873",
-      annualSuffix: "/yr",
-      features: [
-        "5-Star Review Funnel",
-        "Automated Review Request"
-      ],
-      popular: false,
-      isOneTime: false,
-      isNew: false,
-      buttonStyles: "bg-brand-500 border-2 border-brand-500 text-white hover:bg-white hover:text-brand-600 hover:border-brand-500 transition-colors duration-150",
-    },
-    {
-      name: "Functional Website",
-      monthlyPrice: "€500",
-      priceSuffix: " / One-Time",
-      annualPrice: "€500",
-      annualOriginal: "€500",
-      annualDiscounted: "€500",
-      annualSuffix: " / One-Time",
-      features: [
-        "Functional Website",
-        "On-Site SEO",
-        "Instagram + Facebook Integration",
-        "WhatsApp Integration",
-        "Google Page Integrated"
-      ],
-      popular: false,
-      isOneTime: true,
-      isNew: false,
-      buttonStyles: "bg-brand-500 border-2 border-brand-500 text-white hover:bg-white hover:text-brand-600 hover:border-brand-500 transition-colors duration-150",
-    },
-    {
-      name: "AI Voice Agent",
-      monthlyPrice: "€59",
-      priceSuffix: "/mo + €997 setup fee",
-      annualOriginal: "€708",
-      annualDiscounted: "€531",
-      annualSuffix: "/yr + €997 setup fee",
-      features: [
-        "Customized AI Voice Agent",
-        "24/7 Automated Call Handling",
-        "Lead Qualification & Booking",
-        "Seamless CRM Integration"
-      ],
-      popular: false,
-      isOneTime: true,
-      isNew: true,
-      buttonStyles: "bg-brand-500 border-2 border-brand-500 text-white hover:bg-white hover:text-brand-600 hover:border-brand-500 transition-colors duration-150",
-    }
-  ];
+  useDocumentMeta(
+    'Pricing | IZAD SYSTEMS',
+    'Clear plans for local service businesses. Reputation System and Functional Website.'
+  );
 
   return (
-    <div className="pt-8 md:pt-12 pb-12 min-h-screen flex flex-col bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 mb-8 relative z-10 w-full">
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 font-display mb-6 leading-tight">
-          Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600">Pricing</span>
-        </h1>
-
-        {/* Toggle */}
-        <div className="flex justify-center items-center gap-4 mb-4">
-          <span className={`text-lg font-bold transition-colors ${!isAnnual ? 'text-slate-900' : 'text-slate-400'}`}>Monthly</span>
-          <button
-            onClick={() => setIsAnnual(!isAnnual)}
-            className={`w-16 h-8 border rounded-full p-1 relative flex items-center shadow-inner transition-colors duration-300 ${isAnnual ? 'bg-brand-500 border-brand-500' : 'bg-slate-200 border-slate-300'}`}
-          >
-            <motion.div
-              layout
-              className={`w-6 h-6 rounded-full shadow-sm ${isAnnual ? 'bg-white' : 'bg-brand-500'}`}
-              animate={{ x: isAnnual ? 32 : 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            />
-          </button>
-          <span className={`text-lg font-bold transition-colors ${isAnnual ? 'text-slate-900' : 'text-slate-400'}`}>Annually</span>
+    <div className="min-h-screen flex flex-col bg-white">
+      {/* 1. Pricing Hero */}
+      <section className="bg-[#F4F6F9] border-b border-slate-100 pt-9 sm:pt-12 pb-9 sm:pb-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-brand-600 mb-2.5">
+            Transparent Pricing
+          </p>
+          <h1 className="text-4xl sm:text-5xl md:text-[3.75rem] font-extrabold tracking-tight text-slate-900 font-display mb-3.5 leading-[1.08]">
+            <span className="block">Simple Pricing Built</span>
+            <span className="block text-brand-600 mt-1">to Grow Your Business</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Clear plans for local service businesses
+          </p>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 relative z-10 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-          {tiers.map((tier, index) => (
-            <Fragment key={index}>
-              {index === 1 && (
-                <div className="col-span-1 md:col-span-2 text-center mt-8 mb-2">
-                  <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter text-slate-900 font-display mb-4">Other Services</h2>
-                </div>
-              )}
-              <div
-                id={tier.name ? tier.name.toLowerCase().replace(/\s+/g, '-') : 'package'}
-                className={`relative flex flex-col p-6 lg:p-8 rounded-2xl border transition-all h-full scroll-mt-32 ${
-                  index === 0 ? 'md:col-span-2 w-full md:w-[calc(50%-1rem)] lg:w-[calc(50%-1.5rem)] md:mx-auto ' : ''
-                }${
-                  tier.popular
-                    ? 'bg-white border-brand-500 shadow-[0_15px_40px_rgba(14,165,233,0.18)]'
-                    : 'bg-white border-slate-200 shadow-[0_10px_40px_-10px_rgba(15,23,42,0.08)] hover:border-brand-500/40'
-                }`}
-              >
-                {tier.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-bold px-4 py-1 rounded-md uppercase tracking-widest shadow-md">
-                    MOST POPULAR
-                  </div>
-                )}
+      {/* 2. Reputation System Pricing */}
+      <ReputationPricingSection />
 
-                <div className="mb-4 min-h-[40px] flex items-center gap-3">
-                  {tier.name && (
-                    <h3 className="text-2xl font-bold text-slate-900 mb-2 font-display">{tier.name}</h3>
-                  )}
-                  {tier.isNew && (
-                    <span className="bg-yellow-400 text-black text-xs font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider mb-2 shadow-xs">
-                      NEW
-                    </span>
-                  )}
-                </div>
+      {/* 3. Website Pricing */}
+      <WebsitePricingSection />
 
-                <div className="mb-8 min-h-[120px] flex flex-col justify-center">
-                  {!isAnnual || tier.isOneTime ? (
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                      <span className={`${tier.monthlyPrice?.length > 8 ? 'text-3xl sm:text-4xl' : 'text-5xl'} font-extrabold text-slate-900 tracking-tight`}>{tier.monthlyPrice}</span>
-                      <span className="text-slate-500 font-bold text-lg whitespace-pre-wrap">{tier.priceSuffix || "/mo"}</span>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col gap-2">
-                      <motion.div
-                        animate={{
-                          scale: annualPhase > 0 ? 0.65 : 1,
-                          opacity: annualPhase > 0 ? 0.5 : 1,
-                          originX: 0,
-                          originY: 0.5
-                        }}
-                        transition={{ duration: 0.3 }}
-                        className="relative inline-flex items-baseline gap-2 w-fit"
-                      >
-                        <span className={`${tier.annualOriginal?.length > 8 ? 'text-3xl sm:text-4xl' : 'text-5xl'} font-extrabold tracking-tight text-slate-900`}>{tier.annualOriginal}</span>
-                        <span className="font-bold text-lg text-slate-500 whitespace-pre-wrap">{tier.annualSuffix || "/yr"}</span>
+      {/* 4. Frequently Asked Questions */}
+      <FAQSection filter="all" />
 
-                        {/* Red Strikethrough Line */}
-                        {annualPhase > 0 && (
-                          <motion.div
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: 1 }}
-                            transition={{ duration: 0.3, ease: "easeInOut" }}
-                            className="absolute left-0 top-1/2 w-full h-1.5 bg-red-600 origin-left -translate-y-1/2 rounded-full"
-                          />
-                        )}
-                      </motion.div>
-
-                      <AnimatePresence>
-                        {annualPhase === 2 && (
-                          <motion.div
-                            initial={{ opacity: 0, y: -20, height: 0 }}
-                            animate={{ opacity: 1, y: 0, height: 'auto' }}
-                            className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2"
-                          >
-                            <div className="flex items-baseline gap-1">
-                              <span className={`${tier.annualDiscounted?.length > 8 ? 'text-2xl sm:text-3xl' : 'text-4xl'} font-extrabold text-slate-900 tracking-tight`}>{tier.annualDiscounted}</span>
-                              <span className="text-slate-500 font-bold text-base whitespace-pre-wrap">{tier.annualSuffix || "/yr"}</span>
-                            </div>
-                            <span className="bg-brand-500/10 text-brand-600 font-bold px-3 py-1.5 rounded-md text-xs border border-brand-500/30 whitespace-nowrap self-start sm:self-auto">
-                              3 months FREE
-                            </span>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  )}
-                </div>
-
-                <ul className="space-y-3 mb-8 flex-grow">
-                  {tier.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <BrandCheck className="w-5 h-5 mt-0.5 shrink-0 text-brand-500" />
-                      <span className="text-slate-700 text-base font-medium">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a href="https://cal.com/marcel-izadpanah-fa6ual/demo-call" target="_blank" rel="noopener noreferrer"
-                  className={`w-full py-3.5 rounded-full font-bold flex items-center justify-center text-sm sm:text-base uppercase tracking-[0.06em] mt-auto ${tier.buttonStyles}`}
-                >
-                  BOOK A CALL
-                </a>
-              </div>
-            </Fragment>
-          ))}
-        </div>
-      </div>
-
+      {/* 5. Final Booking CTA */}
       <CTA />
     </div>
   );

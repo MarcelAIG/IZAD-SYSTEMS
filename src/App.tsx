@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { WebsiteProductPage } from './pages/WebsiteProduct';
-import { AIVoiceProductPage } from './pages/AIVoiceProduct';
 import { ReviewsProductPage } from './pages/ReviewsProduct';
 import { AboutPage } from './pages/About';
 import { PricingPage } from './pages/Pricing';
@@ -38,13 +37,12 @@ export default function App() {
       <ScrollToTop />
 
       <Navbar />
-      
+
       <main className="relative z-10 flex-grow bg-white">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/products/website" element={<WebsiteProductPage />} />
-          <Route path="/products/ai-voice" element={<AIVoiceProductPage />} />
           <Route path="/products/reviews" element={<ReviewsProductPage />} />
+          <Route path="/products/website" element={<WebsiteProductPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -53,6 +51,7 @@ export default function App() {
           <Route path="/terms-and-conditions" element={<TermsPage />} />
           <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 

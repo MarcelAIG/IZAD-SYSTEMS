@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 export function ContactPage() {
   useDocumentMeta(
     'Contact | IZAD SYSTEMS',
-    'Get in touch with IZAD SYSTEMS for website development, Google review automation, missed-call text-back, and AI voice systems.'
+    'Get in touch with IZAD SYSTEMS for fully managed Reputation Systems and Functional Websites built for local service businesses.'
   );
 
   return (

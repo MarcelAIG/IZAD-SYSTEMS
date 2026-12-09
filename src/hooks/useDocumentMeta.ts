@@ -1,27 +1,35 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Izad Systems';
+const DEFAULT_TITLE = 'IZAD SYSTEMS | More Reviews, More Trust, More Customers';
 const DEFAULT_DESCRIPTION =
-  'Websites, 5-star Google review automation, and AI voice systems built to help local service businesses win more jobs.';
+  'Fully managed Reputation Systems and Functional Websites for local service businesses. Collect more Google reviews automatically and turn website visitors into paying customers.';
+
+function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
+  let meta = document.querySelector(selector);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attrName, attrValue);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', content);
+}
 
 export function useDocumentMeta(title: string, description: string) {
   useEffect(() => {
     document.title = title;
-
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description);
+    upsertMeta('meta[name="description"]', 'name', 'description', description);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
     return () => {
       document.title = DEFAULT_TITLE;
-      const existing = document.querySelector('meta[name="description"]');
-      if (existing) {
-        existing.setAttribute('content', DEFAULT_DESCRIPTION);
-      }
+      upsertMeta('meta[name="description"]', 'name', 'description', DEFAULT_DESCRIPTION);
+      upsertMeta('meta[property="og:title"]', 'property', 'og:title', DEFAULT_TITLE);
+      upsertMeta('meta[property="og:description"]', 'property', 'og:description', DEFAULT_DESCRIPTION);
+      upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', DEFAULT_TITLE);
+      upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', DEFAULT_DESCRIPTION);
     };
   }, [title, description]);
 }
