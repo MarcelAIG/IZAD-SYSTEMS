@@ -111,61 +111,60 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-18 md:h-22">
-            {/* Left side: Exact Original Logo and Links */}
-            <div className="flex items-center gap-10 lg:gap-14">
-              <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center shrink-0">
-                <img
-                  src="/logo-visible.png"
-                  alt="IZAD SYSTEMS Logo"
-                  className="h-9 md:h-11 w-auto object-contain"
-                />
-              </Link>
+          <div className="relative flex justify-between items-center h-18 md:h-22">
+            {/* Left side: Exact Original Logo */}
+            <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center shrink-0">
+              <img
+                src="/logo-visible.png"
+                alt="IZAD SYSTEMS Logo"
+                className="h-9 md:h-11 w-auto object-contain"
+              />
+            </Link>
 
-              <div className="hidden md:flex items-center space-x-8 lg:space-x-10">
-                <div className="relative group py-2">
-                  <button
-                    type="button"
-                    className={`flex items-center gap-1 text-base font-semibold tracking-wide cursor-pointer focus:outline-none transition-colors ${
-                      location.pathname.startsWith('/products')
-                        ? 'text-brand-400'
-                        : 'text-slate-200 group-hover:text-white'
+            {/* Exact Center: Desktop Navigation Links */}
+            <div className="hidden md:flex items-center space-x-5 lg:space-x-9 absolute left-1/2 -translate-x-1/2">
+              <div className="relative group py-2">
+                <button
+                  type="button"
+                  className={`flex items-center gap-1 text-base font-semibold tracking-wide cursor-pointer focus:outline-none transition-colors whitespace-nowrap ${
+                    location.pathname.startsWith('/products')
+                      ? 'text-brand-400'
+                      : 'text-slate-200 group-hover:text-white'
+                  }`}
+                >
+                  <span
+                    className={`underline-offset-[6px] decoration-2 group-hover:underline ${
+                      location.pathname.startsWith('/products') ? 'underline' : ''
                     }`}
                   >
-                    <span
-                      className={`underline-offset-[6px] decoration-2 group-hover:underline ${
-                        location.pathname.startsWith('/products') ? 'underline' : ''
-                      }`}
-                    >
-                      Products
-                    </span>
-                    <ChevronDown className="w-4 h-4 transition-transform duration-150 group-hover:rotate-180" />
-                  </button>
+                    Products
+                  </span>
+                  <ChevronDown className="w-4 h-4 transition-transform duration-150 group-hover:rotate-180" />
+                </button>
 
-                  <div className="absolute top-full left-0 pt-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-150">
-                    <div className="bg-[#111827] rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] p-3 w-[300px] border border-white/12">
-                      <div className="flex flex-col space-y-1">
-                        {productItems.map((item) => (
-                          <Link
-                            key={item.href}
-                            to={item.href}
-                            className="px-4 py-3 rounded-xl hover:bg-white/8 transition-colors group/item"
-                          >
-                            <div className="text-white font-semibold text-[15px] group-hover/item:text-brand-400 transition-colors">
-                              {item.title}
-                            </div>
-                            <div className="text-xs text-slate-400 mt-0.5">{item.subtitle}</div>
-                          </Link>
-                        ))}
-                      </div>
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-150">
+                  <div className="bg-[#111827] rounded-2xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] p-3 w-[300px] border border-white/12">
+                    <div className="flex flex-col space-y-1">
+                      {productItems.map((item) => (
+                        <Link
+                          key={item.href}
+                          to={item.href}
+                          className="px-4 py-3 rounded-xl hover:bg-white/8 transition-colors group/item"
+                        >
+                          <div className="text-white font-semibold text-[15px] group-hover/item:text-brand-400 transition-colors">
+                            {item.title}
+                          </div>
+                          <div className="text-xs text-slate-400 mt-0.5">{item.subtitle}</div>
+                        </Link>
+                      ))}
                     </div>
                   </div>
                 </div>
-                <NavLink to="/pricing">Pricing</NavLink>
-                <NavLink to="/work">Our Work</NavLink>
-                <NavLink to="/about">About</NavLink>
-                <NavLink to="/contact">Contact</NavLink>
               </div>
+              <NavLink to="/pricing">Pricing</NavLink>
+              <NavLink to="/work">Our Work</NavLink>
+              <NavLink to="/about">About</NavLink>
+              <NavLink to="/contact">Contact</NavLink>
             </div>
 
             {/* Right side: CTA Button (Desktop) & Mobile Toggle */}
