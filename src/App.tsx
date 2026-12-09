@@ -11,6 +11,7 @@ import { ContactPage } from './pages/Contact';
 import { Work } from './pages/Work';
 import { PrivacyPage } from './pages/Privacy';
 import { TermsPage } from './pages/Terms';
+import { FreeTrialPage } from './pages/FreeTrial';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -32,15 +33,19 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const location = useLocation();
+  const isStandaloneFunnel = location.pathname === '/free-trial';
+
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-brand-500/20 selection:text-brand-900 flex flex-col relative overflow-x-clip">
       <ScrollToTop />
 
-      <Navbar />
+      {!isStandaloneFunnel && <Navbar />}
 
       <main className="relative z-10 flex-grow bg-white">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/free-trial" element={<FreeTrialPage />} />
           <Route path="/products/reviews" element={<ReviewsProductPage />} />
           <Route path="/products/website" element={<WebsiteProductPage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -55,9 +60,11 @@ export default function App() {
         </Routes>
       </main>
 
-      <div className="relative z-20 mt-auto">
-        <Footer />
-      </div>
+      {!isStandaloneFunnel && (
+        <div className="relative z-20 mt-auto">
+          <Footer />
+        </div>
+      )}
     </div>
   );
 }

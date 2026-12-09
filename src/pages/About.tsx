@@ -95,7 +95,7 @@ export function AboutPage() {
               Book a Free Demo
             </a>
             <Link
-              to="/pricing#reputation-pricing"
+              to="/free-trial"
               className="w-full lg:w-auto bg-white text-slate-900 border-2 border-slate-900 hover:bg-slate-900 hover:text-white px-9 py-3.5 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-[0.05em] transition-colors duration-150 flex items-center justify-center whitespace-nowrap"
             >
               Start 14-Day Free Trial

@@ -33,7 +33,7 @@ export function HomeCTA() {
             </a>
 
             <Link
-              to="/pricing#reputation-pricing"
+              to="/free-trial"
               className="w-full sm:w-auto inline-flex items-center justify-center bg-white text-slate-900 border-2 border-slate-900 hover:bg-slate-900 hover:text-white px-5 sm:px-10 py-3.5 sm:py-4 rounded-full text-[13px] sm:text-base font-extrabold uppercase tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap transition-colors duration-150"
             >
               Start Your 14-Day Free Trial

@@ -82,14 +82,14 @@ export function Navbar() {
       {/* Always-Sticky Top Brand Announcement Banner */}
       <div className="relative z-20 w-full bg-brand-500 text-white pointer-events-auto shadow-xs">
         <Link
-          to="/pricing#reputation-pricing"
+          to="/free-trial"
           onClick={() => setIsOpen(false)}
-          className="max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-3.5 flex items-center justify-center gap-2 sm:gap-3 text-center group"
+          className="max-w-7xl mx-auto px-2.5 sm:px-4 py-3 sm:py-4 flex items-center justify-center gap-2 sm:gap-3.5 text-center group"
         >
-          <span className="bg-white text-brand-600 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full shrink-0 whitespace-nowrap">
+          <span className="bg-white text-brand-600 text-[10.5px] sm:text-[13px] font-extrabold uppercase tracking-wider px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full shrink-0 whitespace-nowrap">
             14-DAY FREE TRIAL
           </span>
-          <span className="text-[11px] sm:text-[15px] md:text-base font-semibold leading-tight sm:leading-snug group-hover:underline underline-offset-4">
+          <span className="text-[11.5px] sm:text-base md:text-[17px] font-semibold leading-tight sm:leading-snug group-hover:underline underline-offset-4">
             <span className="block sm:inline whitespace-nowrap">
               Get More Google Reviews Automatically<span className="hidden sm:inline">,</span>
             </span>{' '}
@@ -97,7 +97,7 @@ export function Navbar() {
               Start Your 14-Day Free Trial
             </span>
           </span>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 shrink-0 transition-transform duration-150 group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-150 group-hover:translate-x-1" />
         </Link>
       </div>
 

@@ -132,7 +132,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link
-                      to="/pricing#reputation-pricing"
+                      to="/free-trial"
                       className="text-white/95 hover:text-white text-sm font-medium hover:underline underline-offset-4 transition-colors whitespace-nowrap"
                     >
                       14-Day Free Trial

@@ -74,7 +74,7 @@ export function Hero() {
             </a>
 
             <Link
-              to="/pricing#reputation-pricing"
+              to="/free-trial"
               className="inline-flex items-center justify-center bg-white text-slate-900 border-2 border-slate-900 hover:bg-slate-900 hover:text-white w-full sm:w-auto sm:min-w-[235px] px-6 sm:px-9 py-3.5 rounded-full text-[15px] sm:text-base font-extrabold uppercase tracking-[0.05em] whitespace-nowrap transition-colors duration-150"
             >
               Start Your Free Trial
