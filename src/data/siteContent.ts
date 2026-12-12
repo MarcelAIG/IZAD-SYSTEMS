@@ -9,6 +9,12 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
+    image: '/our-work/work-light-10.png',
+    title: 'Lawisa Thai Massage',
+    category: 'Thai Massage Salon & Wellness',
+    alt: 'Lawisa Thai Massage desktop, laptop, and mobile website mockup',
+  },
+  {
     image: '/our-work/work-light-2.png',
     title: "Yan's Painting",
     category: 'Residential & Commercial Painting',
